@@ -16,7 +16,7 @@ export const DEFAULT_CATEGORIES: Category[] = [
 ];
 
 export const DEFAULT_SETTINGS: AppSettings = {
-  workingHoursStart: 6,
+  workingHoursStart: 0,
   workingHoursEnd: 23,
   weekStartsMonday: true,
   theme: "dark",

@@ -23,7 +23,7 @@ export interface Category {
 export interface TimeBlock {
   id: string;
   date: string; // YYYY-MM-DD
-  startHour: number; // 6..23
+  startHour: number; // 0..23
   durationHours: number; // 1..N (in 1hr increments for grid, can be fractional)
   title: string;
   categoryId: string;
