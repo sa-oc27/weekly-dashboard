@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  /* Deep-sea ink surfaces */
+  --color-hull-950: #0a0f1c;
+  --color-hull-900: #0f1626;
+  --color-hull-800: #161f35;
+  --color-hull-700: #1c2740;
+  --color-hull-600: #26314d;
+  --color-hull-500: #384769;
+
+  /* Brass instrument accent (primary) */
+  --color-brass-400: #f0b95c;
+  --color-brass-500: #e3a542;
+  --color-brass-600: #c48a2f;
+
+  /* Sea teal (secondary / in-progress) */
+  --color-teal-400: #6fcabd;
+  --color-teal-500: #4fb6a8;
+  --color-teal-600: #38988c;
+
+  /* Coral (missed / danger, muted so it isn't the terracotta cliché) */
+  --color-coral-400: #ea8873;
+  --color-coral-500: #de6b52;
+  --color-coral-600: #c14e37;
+
+  /* Seafoam (completed / success) */
+  --color-foam-400: #7ed0a0;
+  --color-foam-500: #5fbe8a;
+  --color-foam-600: #429b6b;
+
+  /* Fog (text on dark) */
+  --color-fog-100: #f3f5f9;
+  --color-fog-300: #c3c9d8;
+  --color-fog-500: #8c93a6;
+  --color-fog-700: #5b6178;
+
+  /* Light-mode paper surfaces */
+  --color-paper-50: #fbfaf6;
+  --color-paper-100: #f4f1e9;
+  --color-paper-200: #e8e3d5;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  color-scheme: dark;
+}
+html.light {
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-hull-950);
+  color: var(--color-fog-100);
+  -webkit-font-smoothing: antialiased;
+}
+html.light body {
+  background-color: var(--color-paper-50);
+  color: #1c2740;
+}
+
+::selection {
+  background: var(--color-brass-500);
+  color: #0a0f1c;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-hull-600);
+  border-radius: 8px;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background: var(--color-paper-200);
+}
+
+/* Rivet corner marker — signature detail used on panel cards & blocks */
+.rivet-corners {
+  position: relative;
+}
+.rivet-corners::before,
+.rivet-corners::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-brass-500) 55%, transparent);
+  top: 6px;
+}
+.rivet-corners::before { left: 6px; }
+.rivet-corners::after { right: 6px; }
+
+.font-display { font-family: var(--font-display); }
+.font-mono { font-family: var(--font-mono); }
+
+@keyframes needle-sweep {
+  from { transform: rotate(-90deg); }
+}
+.animate-needle {
+  animation: needle-sweep 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
